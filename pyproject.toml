@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scd_paper"
+version = "0.1.0"
+description = "The OOD re-embedding benchmarks of the SCD paper: SCD (via scdae) and the compared methods"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    {name = "Jason Z. Kim"},
+    {name = "Nicolas Perrin-Gilbert"},
+    {name = "Erkan Narmanli"},
+    {name = "Alexandre Lanau"},
+    {name = "Philippe Martin"},
+    {name = "Christopher R. Myers"},
+    {name = "Itai Cohen"},
+    {name = "Joshua J. Waterfall"},
+    {name = "James P. Sethna"},
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-learn",
+]
+
+[project.optional-dependencies]
+# scd-benchmark-ae: SCD (scdae 0.1.0) and the VAE/MICAE/MECAE baselines. GPU jax: pip install "jax[cuda12]" separately (see README).
+autoencoders = ["scdae==0.1.0", "jax>=0.5.3", "optax>=0.2.4"]
+baselines = ["umap-learn", "phate", "openTSNE", "pacmap"]
+scvi = ["scvi-tools", "torch"]
+plots = ["matplotlib"]
+prep = ["h5py", "scikit-misc"]   # scd_paper.prep.pancreas / scd_paper.prep.tcga_gtex
+
+[project.scripts]
+scd-benchmark-ae = "scd_paper.benchmark_ae:main"
+scd-benchmark-manifold = "scd_paper.benchmark_manifold:main"
+scd-benchmark-scvi = "scd_paper.benchmark_scvi:main"
+scd-merge = "scd_paper.merge:main"
+scd-analyze = "scd_paper.analyze:main"
+scd-compare = "scd_paper.compare:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
